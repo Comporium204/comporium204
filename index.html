@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Security Verification</title>
+<style>
+  body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #f0f2f5;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    margin: 0;
+  }
+  .box {
+    background: white;
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    text-align: center;
+    width: 300px;
+  }
+  .icon {
+    font-size: 40px;
+    margin-bottom: 15px;
+    color: #28a745; /* Green checkmark color */
+  }
+  h2 {
+    margin: 0 0 10px 0;
+    font-size: 18px;
+    color: #333;
+  }
+  p {
+    color: #666;
+    font-size: 14px;
+    margin-bottom: 20px;
+  }
+  .timer {
+    font-size: 32px;
+    font-weight: bold;
+    color: #007bff;
+    margin: 20px 0;
+  }
+  .btn {
+    background: #007bff;
+    color: white;
+    border: none;
+    padding: 12px 25px;
+    border-radius: 5px;
+    font-size: 16px;
+    cursor: pointer;
+    width: 100%;
+  }
+  .btn:hover {
+    background: #0056b3;
+  }
+</style>
+</head>
+<body>
+
+<div class="box">
+  <div class="icon">🛡️</div> <!-- You can replace this emoji with an <img> tag if you want -->
+  <h2>Verify Your Identity</h2>
+  <p>Security check in progress...</p>
+  
+  <div class="timer" id="countdown">4</div>
+  
+  <button class="btn" id="verifyBtn" onclick="window.location.href='bit.ly/4bYWTmO'">Click to Verify</button>
+</div>
+
+<script>
+  // 1. The Countdown Logic
+  let timeLeft = 4;
+  const countdownEl = document.getElementById('countdown');
+  
+  const timer = setInterval(() => {
+    timeLeft--;
+    if (timeLeft > 0) {
+      countdownEl.innerText = timeLeft;
+    } else {
+      clearInterval(timer);
+      countdownEl.innerText = "Verified!";
+      // Optional: Auto-redirect after countdown ends
+      setTimeout(() => {
+        window.location.href = 'bit.ly/4bYWTmO';
+      }, 500);
+    }
+  }, 1000);
+
+  // 2. Button Logic (User can click early)
+  document.getElementById('verifyBtn').addEventListener('click', function() {
+    window.location.href = 'bit.ly/4bYWTmO';
+  });
+</script>
+
+</body>
+</html>
